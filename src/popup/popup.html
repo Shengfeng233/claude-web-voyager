@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Enhance</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <div class="header">
+      <h1>Claude Enhance</h1>
+      <span class="version">v1.0.0</span>
+    </div>
+
+    <!-- Feature Toggles -->
+    <section class="section">
+      <h2>Features</h2>
+      <label class="toggle-row">
+        <span>Equation Copy</span>
+        <input type="checkbox" id="toggle-equation" checked>
+        <span class="slider"></span>
+      </label>
+      <label class="toggle-row">
+        <span>Navigation Sidebar</span>
+        <input type="checkbox" id="toggle-sidebar" checked>
+        <span class="slider"></span>
+      </label>
+      <label class="toggle-row">
+        <span>Saved Prompts</span>
+        <input type="checkbox" id="toggle-prompts" checked>
+        <span class="slider"></span>
+      </label>
+    </section>
+
+    <!-- Prompt Manager -->
+    <section class="section">
+      <h2>Prompt Manager</h2>
+      <div id="prompt-list" class="prompt-list"></div>
+      <button id="btn-add-prompt" class="btn-primary">+ Add Prompt</button>
+
+      <div id="prompt-form" class="prompt-form hidden">
+        <input type="text" id="form-title" placeholder="Title">
+        <textarea id="form-content" placeholder="Prompt content..." rows="3"></textarea>
+        <input type="text" id="form-category" placeholder="Category (default: General)">
+        <div class="btn-row">
+          <button id="btn-cancel" class="btn-secondary">Cancel</button>
+          <button id="btn-save" class="btn-primary">Save</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Import/Export -->
+    <section class="section">
+      <h2>Data</h2>
+      <div class="btn-row">
+        <button id="btn-export" class="btn-secondary">Export Prompts</button>
+        <button id="btn-import" class="btn-secondary">Import Prompts</button>
+      </div>
+      <input type="file" id="import-file" accept=".json" class="hidden">
+    </section>
+  </div>
+
+  <script src="popup.ts" type="module"></script>
+</body>
+</html>
